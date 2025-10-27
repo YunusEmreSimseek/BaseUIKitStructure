@@ -42,6 +42,7 @@ extension TestViewController {
             label.text = self.viewModel.labelValue
             label.textColor = .white
             label.backgroundColor = .black
+            label.font = AppTheme.defaultLabelFont
         }
         
         labelRow.configureCell { cell in
@@ -53,6 +54,7 @@ extension TestViewController {
         buttonRow.configureView { button in
             var cfg = UIButton.Configuration.glass()
             cfg.title = "Change Label Text"
+            cfg.font(.default)
             button.configuration = cfg
             button.backgroundColor = .systemBlue
             button.addAction(UIAction { [weak self] _ in

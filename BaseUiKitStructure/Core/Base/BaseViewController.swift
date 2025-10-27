@@ -34,6 +34,8 @@ class BaseViewController<VM: BaseViewModel>: UIViewController, UITableViewDataSo
         view.backgroundColor = .secondarySystemBackground
         setupTableView()
         setupStateBinding()
+        registerDynamicBackgroundColor()
+        setBackgroundColor()
     }
     
     func reloadTable() {
@@ -212,6 +214,21 @@ extension BaseViewController {
             showLoading()
         default:
             hideLoading()
+        }
+    }
+    
+    private func registerDynamicBackgroundColor() {
+        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (self: Self, _: UITraitCollection) in
+            self.setBackgroundColor()
+        }
+    }
+
+    private func setBackgroundColor() {
+        if traitCollection.userInterfaceStyle == .light {
+            view.backgroundColor = .secondarySystemBackground
+        }
+        else {
+            view.backgroundColor = .systemBackground
         }
     }
 }
